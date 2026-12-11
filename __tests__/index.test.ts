@@ -1102,6 +1102,20 @@ describe('tag-specific copiers', () => {
 });
 
 describe('typed arrays', () => {
+  it.skipIf(typeof Float16Array === 'undefined').each([copy, copyStrict])(
+    'will copy Float16Array values into independent memory (%s)',
+    (copier) => {
+      const typedArray = new Float16Array([1.5, -2.25]);
+      const result = copier(typedArray);
+
+      expect([...result]).toEqual([1.5, -2.25]);
+      expect(result.buffer).not.toBe(typedArray.buffer);
+
+      result[0] = 3.5;
+      expect(typedArray[0]).toBe(1.5);
+    },
+  );
+
   it('will copy the contents of a typed array into memory it owns', () => {
     const typedArray = Uint8Array.of(1, 2, 3);
     const result = copy(typedArray);
