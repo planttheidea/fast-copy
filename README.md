@@ -177,8 +177,9 @@ already present in the [`cache`](#cache) (circular references) do not contribute
 Methods used for copying specific object types. A list of the methods and which object types they handle:
 
 - `array` => `Array`
-- `arrayBuffer` => `ArrayBuffer`, `SharedArrayBuffer`, `Float32Array`, `Float64Array`, `Int8Array`, `Int16Array`,
-  `Int32Array`, `Uint8Array`, `Uint8ClampedArray`, `Uint16Array`, `Uint32Array`, `BigInt64Array`, `BigUint64Array`
+- `arrayBuffer` => `ArrayBuffer`, `SharedArrayBuffer`, `Float16Array`, `Float32Array`, `Float64Array`, `Int8Array`,
+  `Int16Array`, `Int32Array`, `Uint8Array`, `Uint8ClampedArray`, `Uint16Array`, `Uint32Array`, `BigInt64Array`,
+  `BigUint64Array`
 - `blob` => `Blob`
 - `dataView` => `DataView` (the buffer it views is copied with the `arrayBuffer` method)
 - `date` => `Date`
@@ -304,6 +305,7 @@ The following object types are deeply cloned when they are either properties on 
 - `Buffer`
 - `DataView`
 - `Date`
+- `Float16Array` (where supported by the runtime)
 - `Float32Array`
 - `Float64Array`
 - `Int8Array`
