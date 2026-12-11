@@ -102,10 +102,9 @@ than a standard deep copy.
 
 ```js
 import { createCopier } from 'fast-copy';
-import { LRUCache } from 'lru-cache';
 
 const copyShallowStrict = createCopier({
-  createCache: () => new LRUCache(),
+  createCache: () => new Map(),
   maxDepth: 32,
   methods: {
     array: (array) => [...array],
