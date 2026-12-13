@@ -55,6 +55,7 @@ interface Copiers {
   DataView: InternalCopier<DataView>;
   Date: InternalCopier<Date>;
   Error: InternalCopier<Error>;
+  Float16Array: InternalCopier<ArrayBuffer>;
   Float32Array: InternalCopier<ArrayBuffer>;
   Float64Array: InternalCopier<ArrayBuffer>;
   Generator: InternalCopier<Generator>;
@@ -200,6 +201,7 @@ export function getTagSpecificCopiers(methods: Required<CopierMethods>, strict: 
     DataView: methods.dataView,
     Date: methods.date,
     Error: methods.error,
+    Float16Array: methods.arrayBuffer,
     Float32Array: methods.arrayBuffer,
     Float64Array: methods.arrayBuffer,
     Generator: methods.generator,
