@@ -1,5 +1,17 @@
 # fast-copy CHANGELOG
 
+## 4.3.5
+
+### Bug fixes
+
+- [#175](https://github.com/planttheidea/fast-copy/pull/175) - Ensure `Float16Array` is treated with the same copier as
+  other array buffer types (thanks [@ImmortalWhiteIsBack](https://github.com/ImmortalWhiteIsBack))
+
+### Documentation
+
+- [#174](https://github.com/planttheidea/fast-copy/pull/174) - Fix custom copier example in `README.md` (thanks
+  [@ImmortalWhiteIsBack](https://github.com/ImmortalWhiteIsBack))
+
 ## 4.3.4
 
 ### Bug fixes
