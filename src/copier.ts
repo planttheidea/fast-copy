@@ -322,7 +322,7 @@ export function copyDataViewStrict<Value extends DataView>(dataView: Value, stat
  * Create a new Date based on the time of the original.
  */
 export function copyDate<Value extends Date>(date: Value, state: State): Value {
-  return new state.Constructor(date.getTime());
+  return new state.Constructor(Date.prototype.getTime.call(date));
 }
 
 /**

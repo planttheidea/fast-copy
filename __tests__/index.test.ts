@@ -865,6 +865,40 @@ describe('copyStrict', () => {
     expect(result.first.metadata.date).toBe(result.first);
   });
 
+  it.each([
+    { name: 'copy', copier: copy },
+    { name: 'copyStrict', copier: copyStrict },
+  ])('will preserve the Date timestamp when getTime is overridden ($name)', ({ copier }) => {
+    class OffsetDate extends Date {
+      override getTime() {
+        return super.getTime() + 1000;
+      }
+    }
+
+    const original = new OffsetDate(1234);
+    const result = copier(original);
+
+    expect(result).not.toBe(original);
+    expect(result).toBeInstanceOf(OffsetDate);
+    expect(Date.prototype.getTime.call(result)).toBe(1234);
+    expect(result.getTime()).toBe(2234);
+  });
+
+  it('will copy an own Date getTime accessor without calling it', () => {
+    const original = new Date(1234);
+    const getTime = () => {
+      throw new Error('getTime accessor was called');
+    };
+    Object.defineProperty(original, 'getTime', { get: getTime });
+
+    const result = copyStrict(original);
+
+    expect(Date.prototype.getTime.call(result)).toBe(1234);
+    expect(Object.getOwnPropertyDescriptor(result, 'getTime')).toEqual(
+      Object.getOwnPropertyDescriptor(original, 'getTime'),
+    );
+  });
+
   it('will retain loose Date copying and explicit method overrides', () => {
     const original = Object.assign(new Date(1234), { metadata: { source: 'api' } });
     const result = copy(original);
