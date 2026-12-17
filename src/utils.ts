@@ -28,6 +28,23 @@ const toStringFunction = Function.prototype.toString;
 const toStringObject = Object.prototype.toString;
 
 /**
+ * Whether each constructor seen so far is native, since the source text of a function never
+ * changes and searching it is costly for classes with large bodies.
+ */
+const nativeConstructors = new WeakMap<object, boolean>();
+
+function isNativeConstructor(Constructor: object): boolean {
+  let isNative = nativeConstructors.get(Constructor);
+
+  if (isNative === undefined) {
+    isNative = !!~toStringFunction.call(Constructor).indexOf('[native code]');
+    nativeConstructors.set(Constructor, isNative);
+  }
+
+  return isNative;
+}
+
+/**
  * Get an empty version of the object with the same prototype it has.
  */
 export function getCleanClone(prototype: any): any {
@@ -42,7 +59,7 @@ export function getCleanClone(prototype: any): any {
   }
 
   // 2026-10-10: Prototype constructor properties may contain ordinary data.
-  if (typeof Constructor === 'function' && ~toStringFunction.call(Constructor).indexOf('[native code]')) {
+  if (typeof Constructor === 'function' && isNativeConstructor(Constructor as object)) {
     try {
       return new Constructor();
     } catch {
