@@ -1,5 +1,13 @@
 # fast-copy CHANGELOG
 
+## 4.3.6
+
+### Enhancements
+
+- [#177](https://github.com/planttheidea/fast-copy/pull/177) - Improve performance of copying class instances by caching
+  whether each constructor is native, instead of searching the constructor's source text on every copy; copies are
+  unchanged (thanks [@g4lb](https://github.com/g4lb))
+
 ## 4.3.5
 
 ### Bug fixes
