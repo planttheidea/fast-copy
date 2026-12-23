@@ -884,6 +884,8 @@ describe('copyStrict', () => {
     { name: 'DataView', method: 'dataView', create: () => new DataView(new ArrayBuffer(4)) },
     { name: 'Map', method: 'map', create: () => new Map([['foo', 'bar']]) },
     { name: 'Set', method: 'set', create: () => new Set(['foo']) },
+    { name: 'URL', method: undefined, create: () => new URL('https://example.com/?foo=bar') },
+    { name: 'URLSearchParams', method: undefined, create: () => new URLSearchParams('foo=bar') },
     { name: 'Boolean', method: undefined, create: () => new Boolean(true) },
     { name: 'Number', method: undefined, create: () => new Number(123) },
     { name: 'String', method: undefined, create: () => new String('foo') },
@@ -1098,6 +1100,45 @@ describe('tag-specific copiers', () => {
     expect(result).not.toBe(date);
     expect(result).toBeInstanceOf(TaggedDate);
     expect(result.getTime()).toBe(1234);
+  });
+});
+
+describe('URLs', () => {
+  it.each([copy, copyStrict])('will copy a URL into an independent instance (%s)', (copier) => {
+    const url = new URL('https://user:pass@example.com:8080/path?foo=bar&foo=baz#hash');
+    const result = copier({ url }).url;
+
+    expect(result).not.toBe(url);
+    expect(result).toBeInstanceOf(URL);
+    expect(result.href).toBe(url.href);
+
+    result.searchParams.set('foo', 'quz');
+    expect(url.searchParams.getAll('foo')).toEqual(['bar', 'baz']);
+  });
+
+  it.each([copy, copyStrict])('will copy URLSearchParams entries into an independent instance (%s)', (copier) => {
+    const params = new URLSearchParams('foo=bar&foo=baz&empty=&space=a+b');
+    const result = copier({ params }).params;
+
+    expect(result).not.toBe(params);
+    expect(result).toBeInstanceOf(URLSearchParams);
+    expect([...result]).toEqual([...params]);
+
+    result.append('foo', 'quz');
+    expect(params.getAll('foo')).toEqual(['bar', 'baz']);
+  });
+
+  it.each([copy, copyStrict])('will maintain subclasses (%s)', (copier) => {
+    class CustomURL extends URL {}
+    class CustomURLSearchParams extends URLSearchParams {}
+
+    const url = copier(new CustomURL('https://example.com/'));
+    const params = copier(new CustomURLSearchParams('foo=bar'));
+
+    expect(url).toBeInstanceOf(CustomURL);
+    expect(url.href).toBe('https://example.com/');
+    expect(params).toBeInstanceOf(CustomURLSearchParams);
+    expect(params.toString()).toBe('foo=bar');
   });
 });
 
