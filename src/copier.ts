@@ -529,3 +529,35 @@ export function copyStringStrict<Value extends String>(string: Value, state: Sta
 
   return copyOwnPropertiesStrict(string, clone, state, names, start, false);
 }
+
+/**
+ * Create a new URL based on the serialized value of the original.
+ *
+ * @note
+ * The contents of a `URL` are held internally instead of in own properties, so copying it as
+ * a standard object would create a clone whose properties throw when read.
+ */
+export function copyUrl<Value extends URL>(url: Value, state: State): Value {
+  return new state.Constructor(url.href);
+}
+
+/**
+ * Create a new URL based on the serialized value of the original, and copy any custom properties.
+ */
+export const copyUrlStrict = createStrictHandler(copyUrl);
+
+/**
+ * Create a new URLSearchParams with the entries of the original.
+ *
+ * @note
+ * The entries are held internally instead of in own properties, so copying it as a standard
+ * object would lose them.
+ */
+export function copyUrlSearchParams<Value extends URLSearchParams>(params: Value, state: State): Value {
+  return new state.Constructor(params);
+}
+
+/**
+ * Create a new URLSearchParams with the entries of the original, and copy any custom properties.
+ */
+export const copyUrlSearchParamsStrict = createStrictHandler(copyUrlSearchParams);

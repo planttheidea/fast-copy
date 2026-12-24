@@ -321,6 +321,8 @@ The following object types are deeply cloned when they are either properties on 
 - `Uint8ClampedArray`
 - `Uint16Array`
 - `Uint32Array`
+- `URL`
+- `URLSearchParams`
 - `React` components
 - Custom constructors
 
@@ -390,9 +392,10 @@ descriptors, including getters and setters, if you need them retained.
 
 Values with nested contents (objects, arrays, `Map`s, and `Set`s) can contain circular references, so they are tracked
 in the [`cache`](#cache), and every reference to the same instance shares one copy. [`copyStrict`](#copystrict) also
-copies custom properties on every other value (`ArrayBuffer`, typed arrays, `Blob`, `DataView`, `Date`, `RegExp`, and
-primitive wrappers such as `new String()`), which makes circular references possible for those too, so they are tracked
-and shared as well. This includes a `DataView` and the buffer it views, which share the copied buffer.
+copies custom properties on every other value (`ArrayBuffer`, typed arrays, `Blob`, `DataView`, `Date`, `RegExp`, `URL`,
+`URLSearchParams`, and primitive wrappers such as `new String()`), which makes circular references possible for those
+too, so they are tracked and shared as well. This includes a `DataView` and the buffer it views, which share the copied
+buffer.
 
 [`copy`](#copy) skips the cache for those other values for performance, so each reference gets its own copy (e.g.,
 `copy({ a: date, b: date })` produces two separate `Date` objects).

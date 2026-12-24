@@ -21,6 +21,10 @@ import {
   copySet,
   copySetStrict,
   copyStringStrict,
+  copyUrl,
+  copyUrlSearchParams,
+  copyUrlSearchParamsStrict,
+  copyUrlStrict,
 } from './copier.js';
 import type { InternalCopier } from './copier.ts';
 import type { Cache } from './utils.ts';
@@ -72,6 +76,8 @@ interface Copiers {
   SharedArrayBuffer: InternalCopier<SharedArrayBuffer>;
   // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
   String: InternalCopier<String>;
+  URL: InternalCopier<URL>;
+  URLSearchParams: InternalCopier<URLSearchParams>;
   WeakMap: InternalCopier<WeakMap<any, any>>;
   WeakSet: InternalCopier<WeakSet<any>>;
   Uint8Array: InternalCopier<ArrayBuffer>;
@@ -216,6 +222,8 @@ export function getTagSpecificCopiers(methods: Required<CopierMethods>, strict: 
     Set: methods.set,
     SharedArrayBuffer: methods.arrayBuffer,
     String: strict ? copyStringStrict : copyPrimitiveWrapper,
+    URL: strict ? copyUrlStrict : copyUrl,
+    URLSearchParams: strict ? copyUrlSearchParamsStrict : copyUrlSearchParams,
     WeakMap: copySelf,
     WeakSet: copySelf,
     Uint8Array: methods.arrayBuffer,
