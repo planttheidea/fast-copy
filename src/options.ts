@@ -5,6 +5,8 @@ import {
   copyArrayStrict,
   copyBlob,
   copyBlobStrict,
+  copyBoxedPrimitive,
+  copyBoxedPrimitiveStrict,
   copyDataView,
   copyDataViewStrict,
   copyDate,
@@ -47,6 +49,8 @@ interface Copiers {
   Array: InternalCopier<any[]>;
   ArrayBuffer: InternalCopier<ArrayBuffer>;
   AsyncGenerator: InternalCopier<AsyncGenerator>;
+  // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
+  BigInt: InternalCopier<BigInt>;
   BigInt64Array: InternalCopier<ArrayBuffer>;
   BigUint64Array: InternalCopier<ArrayBuffer>;
   Blob: InternalCopier<Blob>;
@@ -72,6 +76,8 @@ interface Copiers {
   SharedArrayBuffer: InternalCopier<SharedArrayBuffer>;
   // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
   String: InternalCopier<String>;
+  // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
+  Symbol: InternalCopier<Symbol>;
   WeakMap: InternalCopier<WeakMap<any, any>>;
   WeakSet: InternalCopier<WeakSet<any>>;
   Uint8Array: InternalCopier<ArrayBuffer>;
@@ -194,6 +200,7 @@ export function getTagSpecificCopiers(methods: Required<CopierMethods>, strict: 
     Array: methods.array,
     ArrayBuffer: methods.arrayBuffer,
     AsyncGenerator: methods.asyncGenerator,
+    BigInt: strict ? copyBoxedPrimitiveStrict : copyBoxedPrimitive,
     BigInt64Array: methods.arrayBuffer,
     BigUint64Array: methods.arrayBuffer,
     Blob: methods.blob,
@@ -216,6 +223,7 @@ export function getTagSpecificCopiers(methods: Required<CopierMethods>, strict: 
     Set: methods.set,
     SharedArrayBuffer: methods.arrayBuffer,
     String: strict ? copyStringStrict : copyPrimitiveWrapper,
+    Symbol: strict ? copyBoxedPrimitiveStrict : copyBoxedPrimitive,
     WeakMap: copySelf,
     WeakSet: copySelf,
     Uint8Array: methods.arrayBuffer,

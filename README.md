@@ -299,6 +299,7 @@ The following object types are deeply cloned when they are either properties on 
 
 - `Array`
 - `ArrayBuffer`
+- `BigInt` primitive wrappers (e.g., `Object(1n)`)
 - `Boolean` primitive wrappers (e.g., `new Boolean(true)`)
 - `Blob`
 - `Buffer`
@@ -317,6 +318,7 @@ The following object types are deeply cloned when they are either properties on 
 - `Set`
 - `SharedArrayBuffer`
 - `String` primitive wrappers (e.g., `new String('foo')`)
+- `Symbol` primitive wrappers (e.g., `Object(Symbol('foo'))`)
 - `Uint8Array`
 - `Uint8ClampedArray`
 - `Uint16Array`
