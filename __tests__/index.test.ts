@@ -887,6 +887,8 @@ describe('copyStrict', () => {
     { name: 'Boolean', method: undefined, create: () => new Boolean(true) },
     { name: 'Number', method: undefined, create: () => new Number(123) },
     { name: 'String', method: undefined, create: () => new String('foo') },
+    { name: 'BigInt', method: undefined, create: (): object => Object(BigInt(1)) },
+    { name: 'Symbol', method: undefined, create: (): object => Object(Symbol('foo')) },
   ] as const)('$name custom properties', ({ create, method }) => {
     it('will reuse the strict clone for circular and repeated references', () => {
       const original: any = create();
@@ -1098,6 +1100,21 @@ describe('tag-specific copiers', () => {
     expect(result).not.toBe(date);
     expect(result).toBeInstanceOf(TaggedDate);
     expect(result.getTime()).toBe(1234);
+  });
+});
+
+describe('BigInt and Symbol wrappers', () => {
+  it.each([copy, copyStrict])('will copy the value of boxed BigInt and Symbol values (%s)', (copier) => {
+    const symbol = Symbol('foo');
+    const original = { bigint: Object(BigInt(1)) as object, symbol: Object(symbol) as object };
+    const result = copier(original);
+
+    expect(result.bigint).not.toBe(original.bigint);
+    expect(result.bigint).toBeInstanceOf(BigInt);
+    expect(result.bigint.valueOf()).toBe(BigInt(1));
+    expect(result.symbol).not.toBe(original.symbol);
+    expect(result.symbol).toBeInstanceOf(Symbol);
+    expect(result.symbol.valueOf()).toBe(symbol);
   });
 });
 

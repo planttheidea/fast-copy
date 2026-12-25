@@ -442,6 +442,21 @@ export function copyPrimitiveWrapper<
 export const copyPrimitiveWrapperStrict = createStrictHandler(copyPrimitiveWrapper);
 
 /**
+ * Create a new `BigInt` or `Symbol` wrapper from the value of the original. Neither
+ * constructor can be called with `new`, so the value is boxed with `Object()` instead.
+ */
+// eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
+export function copyBoxedPrimitive<Value extends BigInt | Symbol>(boxedObject: Value, _state: State): Value {
+  return Object(boxedObject.valueOf()) as Value;
+}
+
+/**
+ * Create a new `BigInt` or `Symbol` wrapper from the value of the original, and copy any
+ * custom properties.
+ */
+export const copyBoxedPrimitiveStrict = createStrictHandler(copyBoxedPrimitive);
+
+/**
  * Create a new RegExp based on the value and flags of the original.
  */
 export function copyRegExp<Value extends RegExp>(regExp: Value, state: State): Value {
