@@ -282,7 +282,23 @@ export function copyBlob<Value extends Blob>(blob: Value, _state: State): Value 
 /**
  * Create a new Blob with the contents of the original, and copy any custom properties.
  */
-export const copyBlobStrict = createStrictHandler(copyBlob);
+export function copyBlobStrict<Value extends Blob>(blob: Value, state: State): Value {
+  const clone = copyBlob(blob, state);
+
+  state.cache.set(blob, clone);
+
+  for (const key of Reflect.ownKeys(blob)) {
+    // Node stores the backing data handle on an own symbol. Keep the storage
+    // initialized by `slice` and still copy custom symbols and named properties.
+    if (typeof key === 'symbol' && Object.prototype.hasOwnProperty.call(clone, key)) {
+      continue;
+    }
+
+    copyOwnDescriptor(blob, clone, key, state, false);
+  }
+
+  return clone;
+}
 
 /**
  * Create a new DataView with the contents of the original.

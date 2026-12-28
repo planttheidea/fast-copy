@@ -921,6 +921,27 @@ describe('copyStrict', () => {
     }
   });
 
+  it('will copy the contents of a Blob without traversing its internal storage', async () => {
+    const original = new Blob(['payload'], { type: 'text/plain' });
+    const copyShallow = createCopier({ maxDepth: 1, strict: true });
+    const result = copyShallow(original);
+
+    expect(result).not.toBe(original);
+    expect(result.type).toBe(original.type);
+    expect(await result.text()).toBe('payload');
+  });
+
+  it('will still deeply copy custom symbol properties on a Blob', () => {
+    const metadata = Symbol('metadata');
+    const original = Object.assign(new Blob(['payload']), { [metadata]: { source: 'upload' } });
+    const copyShallow = createCopier({ maxDepth: 1, strict: true });
+    const result = copyStrict(original);
+
+    expect(result[metadata]).toEqual(original[metadata]);
+    expect(result[metadata]).not.toBe(original[metadata]);
+    expect(() => copyShallow(original)).toThrow(MaxDepthExceededError);
+  });
+
   it('will copy custom properties on the buffer of a DataView', () => {
     const buffer = Object.assign(new ArrayBuffer(4), { metadata: { source: 'api' } });
     const dataView = new DataView(buffer);
